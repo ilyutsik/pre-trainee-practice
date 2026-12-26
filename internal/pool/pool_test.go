@@ -52,7 +52,7 @@ func TestRun_Example(t *testing.T) {
 
 	want := Aggregate{Files: 4, Parsed: 3, Skipped: 1,
 		ByStatus: map[int]int{200: 2, 404: 1},
-		TopPaths: []accesslog.PathCount{{"/x", 2}, {"/y", 1}}}
+		TopPaths: []accesslog.PathCount{{Path: "/x", Count: 2}, {Path: "/y", Count: 1}}}
 
 	if !agg.equal(want) {
 		t.Errorf("get = %+v, want = %+v", agg, want)

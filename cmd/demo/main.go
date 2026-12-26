@@ -1,20 +1,43 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 
 	"github.com/ilyutsik/pre-trainee-practice/internal/accesslog"
 	"github.com/ilyutsik/pre-trainee-practice/internal/booking"
 	"github.com/ilyutsik/pre-trainee-practice/internal/fileproc"
 	"github.com/ilyutsik/pre-trainee-practice/internal/pipeline"
+	"github.com/ilyutsik/pre-trainee-practice/internal/postgres"
 	"github.com/ilyutsik/pre-trainee-practice/internal/report"
+	"github.com/ilyutsik/pre-trainee-practice/internal/store"
 	"github.com/ilyutsik/pre-trainee-practice/internal/wordcount"
 )
 
 func main() {
 
+}
+
+func testPostgres() {
+	conn, _ := postgres.Connect()
+	repo := postgres.New(conn)
+	bookBefore, err := repo.Get(context.Background(), 4)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v \n", bookBefore)
+	_, err = repo.Place(context.Background(), 5, []store.ItemInput{{BookID: 4, Qty: 1}, {BookID: 3, Qty: 3}})
+	if err != nil {
+		log.Fatal(err)
+	}
+	bookAfter, err := repo.Get(context.Background(), 3)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Printf("%+v \n", bookAfter)
 }
 
 func testFileProc() {
